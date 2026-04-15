@@ -1,73 +1,93 @@
-# React + TypeScript + Vite
+# Flow Agent Builder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A visual canvas for designing multi-agent AI workflows. Drag, connect, and configure nodes to map out LLM pipelines — then export a structured `AGENT.md` spec file ready to hand off to any agent runtime.
 
-Currently, two official plugins are available:
+![Canvas view showing a connected agent workflow](nodeview.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## What it does
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Flow Agent Builder lets you visually compose agent workflows without writing code. You wire together nodes representing the building blocks of an AI pipeline — triggers, LLM calls, tool use, conditionals, loops, and outputs — then generate a markdown spec that describes the full workflow in a structured, portable format.
 
-## Expanding the ESLint configuration
+![AGENT.md preview modal showing the exported markdown spec](mdview.png)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Node types
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Node | Purpose |
+|---|---|
+| **Trigger** | Entry point — defines what starts the agent |
+| **LLM Call** | A model invocation with system prompt and user prompt template |
+| **Tool Use** | External tool or API call with parameters |
+| **Conditional** | Branching logic with yes/no paths |
+| **Loop** | Iteration over a collection or until a condition |
+| **Output** | Terminal node — defines the final output format |
+| **Note** | Non-executable annotation (excluded from export) |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## Features
+
+- Drag-and-drop canvas with snap-to-grid
+- Visual connection handles with cycle detection
+- Auto-layout via ELK.js
+- Per-node property inspector with typed variable tags
+- Validates the graph before export (missing nodes, disconnected steps, etc.)
+- Export to `AGENT.md` or JSON
+- Import/load JSON flows
+- Auto-saves to localStorage
+
+---
+
+## Stack
+
+- [React 19](https://react.dev) + TypeScript
+- [React Flow (XYFlow)](https://reactflow.dev) — canvas and graph engine
+- [Zustand](https://zustand-demo.pmnd.rs) — state management
+- [ELK.js](https://www.eclipse.org/elk/) — auto-layout
+- [Tailwind CSS](https://tailwindcss.com) + [Radix UI](https://www.radix-ui.com)
+- [Vite](https://vitejs.dev)
+
+---
+
+## Getting started
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173](http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# Build for production
+npm run build
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## AGENT.md format
+
+The exported spec is a structured markdown file describing the agent's identity, steps, flow logic, and output expectations. It's designed to be readable by both humans and agent runtimes that accept markdown-based instructions.
+
+Example output:
+
+```markdown
+# Agent: My Agent
+
+**Version:** 1.0.0
+
+---
+
+## Steps
+
+### Step 1 — Trigger [TRIGGER]
+
+...
+
+### Step 2 — LLM Call [LLM_CALL]
+
+...
 ```
