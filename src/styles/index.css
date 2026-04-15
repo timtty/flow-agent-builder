@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* React Flow overrides */
+.react-flow__node {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Reset built-in node styles that bleed onto our custom node types.
+   React Flow ships CSS for .react-flow__node-output / -input / -default
+   (padding, white background, 150px width) which fires whenever the node
+   type name matches these strings — including our custom "output" type. */
+.react-flow__node-output,
+.react-flow__node-input,
+.react-flow__node-default {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  width: auto;
+  box-shadow: none;
+}
+
+/* Edge strokes */
+.react-flow__edge-path {
+  stroke: #B5D4F4;
+  stroke-width: 1.5;
+}
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: #378ADD;
+}
+
+/* Connection handles — visible port dots */
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  border: 1.5px solid #94a3b8 !important;
+  transition: background 0.1s, border-color 0.1s;
+}
+.react-flow__handle:hover {
+  background: #378ADD !important;
+  border-color: #378ADD !important;
+}
+
+/* Minimap */
+.react-flow__minimap {
+  border: 0.5px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  opacity: 0.92;
+}
